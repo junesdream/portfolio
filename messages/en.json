@@ -1,0 +1,52 @@
+{
+  "notice": "The English version is coming soon",
+  "meta": {
+    "title": "Joon Suk – Full-Stack Developer & AI Engineering"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Start",
+    "about": "Über mich",
+    "skills": "Skills",
+    "projects": "Projekte",
+    "contact": "Kontakt"
+  },
+  "theme": {
+    "toLight": "Helles Design",
+    "toDark": "Dunkles Design"
+  },
+  "hero": {
+    "title": "Full-Stack Developer & AI Engineering",
+    "text": "Ich entwickle moderne Softwarelösungen – von Full-Stack-Webanwendungen bis hin zu Systemen auf Basis von LLMs und AI Agents. Dabei verbinde ich Softwareentwicklung mit AI Engineering, um intelligente und praxisnahe Lösungen zu schaffen.",
+    "cv": "CV als PDF",
+    "cvPending": "Folgt"
+  },
+  "about": {
+    "title": "Über mich",
+    "photo": "Foto",
+    "p1": "Aus den Geisteswissenschaften, mit einem Fundament in Philosophie und Musikwissenschaft, führte mich mein Weg über Full-Stack- und Softwareentwicklung bis zum AI Engineering.",
+    "p2": "Dieser Werdegang verbindet analytisches Denken mit einer strukturierten, ergebnisorientierten Arbeitsweise, ausgeprägter Kreativität und dem Blick über bestehende Ansätze hinaus.",
+    "p3": "Ich denke bestehende Lösungen weiter, entwickle eigene Konzepte und suche nach sinnvollen Wegen, Software und intelligente Technologien miteinander zu verbinden."
+  },
+  "projects": {
+    "more": "Mehr zum Projekt",
+    "others": "Weitere Projekte",
+    "all": "Alle Projekte",
+    "stack": "Stack:",
+    "whatItDoes": "What it does",
+    "howItWorks": "How it works",
+    "builtWith": "Built with"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "Schreib mir gern per E-Mail."
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "back": "Zur Startseite"
+  }
+}

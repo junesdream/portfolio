@@ -1,26 +1,96 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #16211b;
+  --muted: #eef5f0;
+  --muted-foreground: #55635b;
+  --primary: #1f6b45;
+  --primary-hover: #124a2e;
+  --primary-foreground: #ffffff;
+  --border: #d5e2da;
+  --input: #d5e2da;
+  --ring: #1f6b45;
+  --contact: #1f6b45;
+  --contact-foreground: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b0d0c;
+  --foreground: #eef2ef;
+  --muted: #151a17;
+  --muted-foreground: #a7b3ac;
+  --primary: #7cc79d;
+  --primary-hover: #a9dfc1;
+  --primary-foreground: #0b0d0c;
+  --border: #2a332e;
+  --input: #2a332e;
+  --ring: #7cc79d;
+  --contact: #123d28;
+  --contact-foreground: #f2f5f3;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-contact: var(--contact);
+  --color-contact-foreground: var(--contact-foreground);
+  --font-sans: var(--font-instrument);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* Hintergrund auf html, damit der Regen dahinter sichtbar bleibt. */
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply font-sans text-foreground;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Regen: nur dunkel, nie bei "Bewegung reduzieren". */
+.rain {
+  display: none;
+}
+.dark .rain {
+  display: block;
+}
+.drop {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #7cc79d);
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from { transform: translateY(-130px); }
+  to { transform: translateY(100vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dark .rain {
+    display: none;
+  }
 }
