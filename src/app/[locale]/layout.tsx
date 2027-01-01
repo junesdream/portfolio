@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
   const hero = await getTranslations({ locale, namespace: "hero" });
-  return { title: { default: t("title"), template: "%s – Joon Suk" }, description: hero("text") };
+  // Ohne die <b>-Markierungen der Hero-Texte.
+  const plain = (key: "p1" | "p2") => hero.markup(key, { b: (chunks) => chunks });
+  return { title: { default: t("title"), template: "%s – Joon Suk" }, description: `${plain("p1")} ${plain("p2")}`.replace(/\s+/g, " ") };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -44,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Header />
             {/* Solange en.json noch deutsche Texte enthält. */}
             {t("notice") && (
-              <p lang="en" className="relative mx-auto max-w-[1072px] rounded-md border border-primary px-4 py-2 text-sm">
+              <p lang="en" className="relative mx-auto w-[calc(100%-48px)] max-w-[1072px] rounded-md border border-primary px-4 py-2 text-sm">
                 {t("notice")}
               </p>
             )}

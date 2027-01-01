@@ -9,7 +9,9 @@
     "about": "Über mich",
     "skills": "Skills",
     "projects": "Projekte",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "language": "Sprache",
+    "openMenu": "Menü öffnen"
   },
   "theme": {
     "toLight": "Helles Design",
@@ -17,13 +19,13 @@
   },
   "hero": {
     "title": "Full-Stack Developer & AI Engineering",
-    "text": "Ich entwickle moderne Softwarelösungen – von Full-Stack-Webanwendungen bis hin zu Systemen auf Basis von LLMs und AI Agents. Dabei verbinde ich Softwareentwicklung mit AI Engineering, um intelligente und praxisnahe Lösungen zu schaffen.",
+    "p1": "Ich entwickle moderne <b>Softwarelösungen</b> –\nvon <b>Full-Stack-Anwendungen</b>\nbis hin zu Systemen auf Basis von <b>LLMs</b> und <b>AI Agents</b>.",
+    "p2": "Dabei verbinde ich <b>Softwareentwicklung</b> mit <b>AI Engineering</b>,\num intelligente und praxisnahe Lösungen zu schaffen.",
     "cv": "CV als PDF",
     "cvPending": "Folgt"
   },
   "about": {
     "title": "Über mich",
-    "photo": "Foto",
     "p1": "Aus den Geisteswissenschaften, mit einem Fundament in Philosophie und Musikwissenschaft, führte mich mein Weg über Full-Stack- und Softwareentwicklung bis zum AI Engineering.",
     "p2": "Dieser Werdegang verbindet analytisches Denken mit einer strukturierten, ergebnisorientierten Arbeitsweise, ausgeprägter Kreativität und dem Blick über bestehende Ansätze hinaus.",
     "p3": "Ich denke bestehende Lösungen weiter, entwickle eigene Konzepte und suche nach sinnvollen Wegen, Software und intelligente Technologien miteinander zu verbinden."

@@ -2,12 +2,16 @@
 /** Ein Absatz (string) oder eine Liste (string[]). */
 export type Block = string | string[];
 
+/** Die Texte, die je Sprache verschieden sind. */
+export type ProjectTexts = Pick<Project, "cardText" | "imageAlt" | "demoLabel" | "intro" | "whatItDoes" | "howItWorks" | "builtWith">;
+
 export type Project = {
   slug: string;
   title: string;
   cardText: string;
   stack: string;
-  imageAlt: string;
+  /** Fehlt bei reinen Backend-Projekten: dann gibt es kein Bild. */
+  imageAlt?: string;
   demo?: string;
   demoLabel?: string;
   code?: string;
@@ -49,7 +53,7 @@ export const projects: Project[] = [
     intro:
       "RepoGuard ist ein Review-Assistent für GitHub-Pull-Requests. Du gibst eine PR-URL ein und bekommst einen Report mit belegten Findings. Erst nach deiner Freigabe landen sie als Inline-Kommentare im PR.",
     whatItDoes:
-      "Finds secrets and unsafe patterns (e.g. SQL injection, eval, shell=True). Checks the diff against team rules from CONTRIBUTING.md and AGENTS.md. Every finding has file, line, severity, reason, code quote and source.",
+      ["Finds secrets and unsafe patterns (e.g. SQL injection, eval, shell=True).", "Checks the diff against team rules from CONTRIBUTING.md and AGENTS.md.", "Every finding has file, line, severity, reason, code quote and source."],
     howItWorks:
       "LangGraph workflow: load PR → load rules → scanners (detect-secrets, bandit) → LLM review → verify → human approval → post review. The LLM only judges where needed. Verify checks lines and quotes; unsupported findings are marked, not deleted.",
     builtWith:
@@ -121,10 +125,36 @@ export const projects: Project[] = [
     intro:
       "Wallet Service ist ein Backend-Projekt mit Login und einem Guthabenkonto für jeden Nutzer. Dazu gibt es eine Web-Demo mit Spielgeld.",
     whatItDoes:
-      "Registrierung und Login. Jeder Nutzer hat ein eigenes Wallet. Einzahlen und Auszahlen, mit Verlauf.",
+      ["Registrierung und Login.", "Jeder Nutzer hat ein eigenes Wallet.", "Einzahlen und Auszahlen, mit Verlauf."],
     howItWorks:
       "Das Backend prüft den Login mit JWT-Tokens. Passwörter werden mit BCrypt gespeichert. Die Daten liegen nur im Speicher, nach einem Neustart sind sie weg.",
     builtWith:
       "Java, Spring Boot, JWT, BCrypt, React, TypeScript. Frontend auf Vercel, Backend auf Render.",
+  },
+  {
+    slug: "ticket-service",
+    title: "Ticket-Service",
+    cardText: "Backend-Projekt für Events mit begrenzter Platzzahl. Es gibt keine Oberfläche, nur eine API.",
+    stack: "Java, Spring Boot, PostgreSQL, Docker",
+    demo: "https://ticket-service-0go1.onrender.com/api/events",
+    demoLabel: "Demo noch nicht geprüft",
+    code: "https://github.com/junesdream/ticket-service",
+    intro: "Backend-Projekt für Events mit begrenzter Platzzahl. Es gibt keine Oberfläche, nur eine API.",
+    whatItDoes: ["Events anlegen und auflisten.", "Tickets buchen, mit Prüfung der Menge und der freien Plätze.", "400 bei ungültiger Eingabe, 404 bei unbekanntem Event, 409 bei ausgebuchten Plätzen."],
+    howItWorks: "Bei gleichzeitigen Buchungen verhindert ein Locking, dass mehr Plätze verkauft werden als vorhanden. Ein Test mit 20 parallelen Buchungen auf 10 Plätze bestätigt das. Die Daten liegen in PostgreSQL und bleiben nach einem Neustart erhalten.",
+    builtWith: "Java, Spring Boot, PostgreSQL, Docker. Deployt auf Render.",
+  },
+  {
+    slug: "nexus-data-api",
+    title: "Nexus Data API",
+    cardText: "Backend-Projekt zum Verwalten von Projektdaten. Es gibt keine eigene Oberfläche, nur eine API mit interaktiver Dokumentation.",
+    stack: "Python, FastAPI, Prisma, PostgreSQL (Neon), Docker, GitHub Actions",
+    demo: "https://nexus-data-api.onrender.com/docs",
+    demoLabel: "Demo noch nicht geprüft",
+    code: "https://github.com/junesdream/nexus-data-api",
+    intro: "Backend-Projekt zum Verwalten von Projektdaten. Es gibt keine eigene Oberfläche, nur eine API mit interaktiver Dokumentation.",
+    whatItDoes: ["Projekte anlegen, auflisten, abrufen, ändern und löschen.", "Zugriff auf Projektdaten nur mit API-Schlüssel.", "401 bei fehlendem oder falschem Schlüssel, 404 bei unbekanntem Projekt, 409 bei doppeltem Namen, 422 bei ungültiger Eingabe."],
+    howItWorks: "Der API-Schlüssel wird geprüft, bevor die Anfrage verarbeitet wird. Ohne gesetzten Schlüssel startet die App nicht, sie kann also nie ungeschützt laufen. Eindeutige Projektnamen stellt die Datenbank selbst sicher. Automatische Tests laufen bei jedem Push in GitHub Actions gegen eine echte PostgreSQL-Datenbank. Die Daten bleiben nach einem Neustart erhalten.",
+    builtWith: "Python, FastAPI, Prisma, PostgreSQL (Neon), Docker, GitHub Actions. Deployt auf Render.",
   },
 ];

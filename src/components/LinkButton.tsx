@@ -6,12 +6,12 @@ export const buttonClass = (primary: boolean) =>
     buttonVariants({ variant: primary ? "default" : "outline" }),
     "h-auto rounded-[6px] px-[22px] py-3 text-base font-semibold",
     !primary && "border-primary text-primary hover:text-primary-hover dark:border-primary dark:bg-transparent",
-    primary && "border-primary",
+    primary && "relative z-10 border-primary",
   );
 
-export function LinkButton({ href, primary = false, children }: { href: string; primary?: boolean; children: React.ReactNode }) {
+export function LinkButton({ href, primary = false, download, children }: { href: string; primary?: boolean; download?: boolean; children: React.ReactNode }) {
   return (
-    <a href={href} className={buttonClass(primary)}>
+    <a href={href} download={download} className={buttonClass(primary)}>
       {children}
     </a>
   );

@@ -4,49 +4,51 @@
     "title": "Joon Suk – Full-Stack Developer & AI Engineering"
   },
   "nav": {
-    "label": "Hauptnavigation",
-    "home": "Start",
-    "about": "Über mich",
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About me",
     "skills": "Skills",
-    "projects": "Projekte",
-    "contact": "Kontakt"
+    "projects": "Projects",
+    "contact": "Contact",
+    "language": "Language",
+    "openMenu": "Open menu"
   },
   "theme": {
-    "toLight": "Helles Design",
-    "toDark": "Dunkles Design"
+    "toLight": "Light theme",
+    "toDark": "Dark theme"
   },
   "hero": {
     "title": "Full-Stack Developer & AI Engineering",
-    "text": "Ich entwickle moderne Softwarelösungen – von Full-Stack-Webanwendungen bis hin zu Systemen auf Basis von LLMs und AI Agents. Dabei verbinde ich Softwareentwicklung mit AI Engineering, um intelligente und praxisnahe Lösungen zu schaffen.",
-    "cv": "CV als PDF",
-    "cvPending": "Folgt"
+    "p1": "I build modern <b>software solutions</b> –\nfrom <b>full-stack applications</b>\nto systems based on <b>LLMs</b> and <b>AI Agents</b>.",
+    "p2": "I combine <b>software development</b> with <b>AI Engineering</b>\nto create intelligent and practical solutions.",
+    "cv": "CV as PDF",
+    "cvPending": "Coming soon"
   },
   "about": {
-    "title": "Über mich",
-    "photo": "Foto",
-    "p1": "Aus den Geisteswissenschaften, mit einem Fundament in Philosophie und Musikwissenschaft, führte mich mein Weg über Full-Stack- und Softwareentwicklung bis zum AI Engineering.",
-    "p2": "Dieser Werdegang verbindet analytisches Denken mit einer strukturierten, ergebnisorientierten Arbeitsweise, ausgeprägter Kreativität und dem Blick über bestehende Ansätze hinaus.",
-    "p3": "Ich denke bestehende Lösungen weiter, entwickle eigene Konzepte und suche nach sinnvollen Wegen, Software und intelligente Technologien miteinander zu verbinden."
+    "title": "About me",
+    "p1": "Coming from the humanities, with a background in philosophy and musicology, my path led me through full-stack and software development to AI engineering.",
+    "p2": "This background combines analytical thinking with a structured, results-driven way of working, strong creativity, and the ability to look beyond existing approaches.",
+    "p3": "I take existing solutions further, develop my own concepts, and look for meaningful ways to connect software and intelligent technologies."
   },
   "projects": {
-    "more": "Mehr zum Projekt",
-    "others": "Weitere Projekte",
-    "all": "Alle Projekte",
+    "more": "More about the project",
+    "others": "More projects",
+    "all": "All projects",
     "stack": "Stack:",
     "whatItDoes": "What it does",
     "howItWorks": "How it works",
     "builtWith": "Built with"
   },
   "contact": {
-    "title": "Kontakt",
-    "intro": "Schreib mir gern per E-Mail."
+    "title": "Contact",
+    "intro": "Feel free to email me."
   },
   "footer": {
-    "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "imprint": "Legal notice",
+    "privacy": "Privacy"
   },
   "notFound": {
-    "title": "Seite nicht gefunden",
-    "back": "Zur Startseite"
+    "title": "Page not found",
+    "back": "Back to the start page"
   }
 }

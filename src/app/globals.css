@@ -71,6 +71,52 @@
   }
 }
 
+/* Logo: Buchstaben und Rahmen im kräftigen Regenbogenverlauf, darüber ein langsam wandernder Glanz. */
+:root {
+  --rainbow: linear-gradient(90deg, #e8002b, #ff5c00, #d99a00, #00a62e, #0066ff, #8a00ff);
+}
+.dark {
+  --rainbow: linear-gradient(90deg, #ff2d55, #ff7a00, #ffe100, #00e64d, #00a2ff, #b83dff);
+}
+.logo-frame {
+  /* Ohne Glanz: eine leere Ebene. */
+  --shine: linear-gradient(transparent, transparent);
+  border: 2px solid transparent;
+  /* Ebenen statt border-image, damit die Ecken rund bleiben. */
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    var(--shine) border-box,
+    var(--rainbow) border-box;
+}
+.logo-rainbow {
+  --shine: linear-gradient(transparent, transparent);
+  background: var(--shine), var(--rainbow);
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-frame,
+  .logo-rainbow {
+    --shine: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.75) 50%, transparent 60%);
+  }
+  .logo-frame {
+    background-size: auto, 300% 100%, auto;
+    animation: shine-frame 6s linear infinite;
+  }
+  .logo-rainbow {
+    background-size: 300% 100%, auto;
+    animation: shine-text 6s linear infinite;
+  }
+}
+@keyframes shine-frame {
+  from { background-position: 0 0, 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0, 0 0; }
+}
+@keyframes shine-text {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0 0, 0 0; }
+}
+
 /* Regen: nur dunkel, nie bei "Bewegung reduzieren". */
 .rain {
   display: none;
@@ -81,12 +127,17 @@
 .drop {
   position: absolute;
   top: 0;
-  width: 1px;
-  background: linear-gradient(transparent, #7cc79d);
+  /* Ein Zeichen pro Zeile. */
+  white-space: pre;
+  text-align: center;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #7cc79d;
   animation: fall linear infinite;
 }
 @keyframes fall {
-  from { transform: translateY(-130px); }
+  from { transform: translateY(-100%); }
   to { transform: translateY(100vh); }
 }
 @media (prefers-reduced-motion: reduce) {

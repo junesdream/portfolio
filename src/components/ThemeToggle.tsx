@@ -31,7 +31,7 @@ export function ThemeToggle() {
   const label = dark ? t("toLight") : t("toDark");
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label={label} title={label} className="size-11">
+    <Button variant="ghost" size="icon" onClick={toggle} aria-label={label} title={label} className="size-11 max-sm:size-10">
       {dark ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
     </Button>
   );
