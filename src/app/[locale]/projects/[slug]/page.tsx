@@ -30,11 +30,11 @@ function Section({ title, content }: { title: string; content: Block }) {
     <div>
       <h2 className="mb-2.5 text-sm leading-[1.55] font-semibold tracking-[0.04em] text-primary uppercase">{title}</h2>
       {Array.isArray(content) ? (
-        <ul className="list-disc pl-5 text-lg leading-relaxed">
+        <ul className="list-disc pl-5 text-lg leading-relaxed text-copy">
           {content.map((item) => <li key={item}>{item}</li>)}
         </ul>
       ) : (
-        <p className="text-lg">{content}</p>
+        <p className="text-lg text-copy">{content}</p>
       )}
     </div>
   );
@@ -55,7 +55,7 @@ export default function ProjectPage({ params }: PageProps<"/[locale]/projects/[s
       <Card role="article" className={cn(box, lift, "block bg-background p-6 sm:p-8")}>
         <h1 className="text-[38px] leading-[1.08] font-semibold tracking-tight sm:text-[52px]">{project.title}</h1>
         {/* Wie im Entwurf: der erste Satz des Intros unter dem Titel. */}
-        <p className="mt-4 max-w-[640px] text-xl text-muted-foreground">{project.intro.split(/(?<=\.)\s/)[0]}</p>
+        <p className="mt-4 max-w-[640px] text-xl text-copy">{project.intro.split(/(?<=\.)\s/)[0]}</p>
         <div className="mt-7 flex flex-wrap gap-3">
           {project.demo && <LinkButton href={project.demo} primary>{project.demoLabel ?? "Demo"}</LinkButton>}
           {project.code && <LinkButton href={project.code}>Code</LinkButton>}
@@ -73,7 +73,7 @@ export default function ProjectPage({ params }: PageProps<"/[locale]/projects/[s
           </div>
         )}
         <div className="mt-14 flex flex-col gap-7">
-          <p className="text-lg">{project.intro}</p>
+          <p className="text-lg text-copy">{project.intro}</p>
           <Section title={t("whatItDoes")} content={project.whatItDoes} />
           <Section title={t("howItWorks")} content={project.howItWorks} />
           <Section title={t("builtWith")} content={project.builtWith} />

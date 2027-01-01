@@ -22,4 +22,4 @@ Routen: `/` und `/projects/<slug>` (Deutsch), `/en` und `/en/projects/<slug>` (E
 
 Englische Projekttexte: `src/data/projects.en.ts`; fehlende Texte erscheinen als „Coming soon“.
 
-Offen: englische Texte prüfen (dann `notice` in `en.json` leeren), Impressum, Datenschutz.
+Offen: englische Texte prüfen, Impressum, Datenschutz.

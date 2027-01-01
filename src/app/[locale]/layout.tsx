@@ -32,7 +32,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations();
 
   return (
     <html lang={locale} className={`dark ${instrument.variable} antialiased`} suppressHydrationWarning>
@@ -44,12 +43,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Rain />
           <div>
             <Header />
-            {/* Solange en.json noch deutsche Texte enthält. */}
-            {t("notice") && (
-              <p lang="en" className="relative mx-auto w-[calc(100%-48px)] max-w-[1072px] rounded-md border border-primary px-4 py-2 text-sm">
-                {t("notice")}
-              </p>
-            )}
             <main>{children}</main>
             <Footer />
           </div>

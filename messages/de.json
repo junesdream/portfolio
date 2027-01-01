@@ -1,5 +1,4 @@
 {
-  "notice": "",
   "meta": {
     "title": "Joon Suk – Full-Stack Developer & AI Engineering"
   },
@@ -41,7 +40,9 @@
   },
   "contact": {
     "title": "Kontakt",
-    "intro": "Schreib mir gern per E-Mail."
+    "email": "E-Mail",
+    "linkedin": "LinkedIn",
+    "phone": "Telefon"
   },
   "footer": {
     "imprint": "Impressum",
